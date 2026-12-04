@@ -1,4 +1,5 @@
 import json,os
+from collections import deque
 from math import log10,sqrt
 def M(a):
  a=sorted(a);n=len(a)
@@ -25,12 +26,12 @@ def C(t,v):
    if M(af)>log10(b0+.5*(pk-b0)):continue
    on=ta[i];pre=[x for x in ta if x<on];po=[x for x in ta if x>=on]
    if len(pre)>=6 and pre[-1]-pre[0]>=10 and len(po)>=7 and po[-1]-po[0]>=14:return "spike_recovery",on
- R=[M(la[j:j+6]) for j in range(m-5)];dq=[];dep=None
+ R=[M(la[j:j+6]) for j in range(m-5)];dq=deque();dep=None
  for i in range(6,m-5):
   ix=i-6
   while dq and R[dq[-1]]<=R[ix]:dq.pop()
   dq.append(ix)
-  while dq and ta[dq[0]]<ta[i]-21:dq.pop(0)
+  while dq and ta[dq[0]]<ta[i]-21:dq.popleft()
   hm=R[dq[0]] if dq else -99;af=la[i:i+6]
   if max(af)<=b+.05:continue
   be=la[i-6:i];bb=M(be);md=M([abs(x-bb) for x in be]) or .01
